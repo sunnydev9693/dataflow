@@ -24,12 +24,12 @@ public class StudentServiceTest {
 	@Mock //Generate fake JAVA object for DB
     private StudentRepository studentRepository;
 
-    @InjectMocks // Inject fake object into service
+    @InjectMocks // Inject fake JAVA object into service
     private StudentService studentService;
 
-    @BeforeEach
+    @BeforeEach // Junit annotation run before all test cases
     public void setUp() {
-        MockitoAnnotations.openMocks(this);
+        MockitoAnnotations.openMocks(this);// Initiation of all Mockito annotation
     }
     
     //@Ignore -> Ignore test cases
@@ -79,7 +79,22 @@ public class StudentServiceTest {
     	verify(studentRepository).save(student);
     }
     
-    
+    @Test
+    public void testDeleteStudent() {
+    	Student student = new Student();
+    	student.setId(1L);
+    	student.setName("Amit");
+    	student.setCourse("UG");
+    	
+    	when(studentRepository.findById(1L)).thenReturn(Optional.of(student));
+    	Student result = studentService.getStudentById(1L);
+    	assertNotNull(result);
+    	assertEquals(student.getId(), result.getId());
+    	
+    	studentRepository.deleteById(1L);
+    	verify(studentRepository, times(1)).deleteById(1L);
+    	verify(studentRepository, times(1)).findById(1L);
+    }
     
 }
 
