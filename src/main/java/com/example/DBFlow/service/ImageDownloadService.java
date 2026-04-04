@@ -156,13 +156,13 @@ public class ImageDownloadService {
 					for (String s : signaturesURL) {
 					    executor.submit(() -> {
 					        boolean success = downloadWithRetry(signatureURL + s,signatureDir + File.separator + s, 3);
-		
+
 					        if (success) {
 					            signatureSuccess.incrementAndGet();
 					        } else {
 					            signatureFail.incrementAndGet();
 					        }
-		
+
 					        long now = System.currentTimeMillis();
 					        long last = lastSentTime.get();
 		
@@ -188,7 +188,7 @@ public class ImageDownloadService {
 
 			LocalTime endTime = LocalTime.now();
 			Duration duration = Duration.between(startTime, endTime);
-			
+
 			totalStatus.put("Total Profile", profilesURL.size());
 			totalStatus.put("Total Profile Downloaded", profileSuccess.get());
 			totalStatus.put("Total Profile Fail", profileFail.get());
@@ -197,7 +197,7 @@ public class ImageDownloadService {
 			totalStatus.put("Total Signature Fail", signatureFail.get());
 			totalStatus.put("Total Time", 
 					String.valueOf((duration.toMinutes()/60) +" min : "+ (duration.toSeconds() % 60)+" sec"));
-			
+
 		}else
 			throw new NotFoundException("Only .xlsx files are allowed.");
 		

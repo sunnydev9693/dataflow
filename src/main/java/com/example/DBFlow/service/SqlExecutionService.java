@@ -179,7 +179,7 @@ public class SqlExecutionService {
     
     //delete all Logs
     private void deleteAllLogs() {
-    	logRepo.deleteAll();
+    	logRepo.deleteAllInBatch();
     }
 	
 }
